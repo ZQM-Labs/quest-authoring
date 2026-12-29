@@ -43,16 +43,6 @@ Follow the [answer-first practical walkthrough](guide/write-your-first-quest.md)
 
 A [daily geography puzzle is a separate experimental game format](docs/daily-challenge-boundary.md), **not** a six-stop quest pack. This repository's SPEC v1 validator and generator remain unchanged. The Labs site owns the isolated prototype; do not pass its questions to the quest-pack validator.
 
-## Installation
-
-Clone the repo and work from its root. The validator uses only the Python standard library. The YAML-to-HTML generator requires PyYAML; install the repository requirements before using the generator:
-
-```bash
-git clone https://github.com/ZQM-Labs/quest-authoring.git
-cd quest-authoring
-python -m pip install -r requirements.txt
-```
-
 ## Quickstart
 
 ```bash
@@ -64,7 +54,17 @@ python validator/gen_quest_pack.py my-quest.yaml
 python validator/validate_pack.py path/to/pack.json
 ```
 
-## Usage
+### Installation
+
+Clone the repo and work from its root. The validator uses only the Python standard library. The YAML-to-HTML generator requires PyYAML; install the repository requirements before using the generator:
+
+```bash
+git clone https://github.com/ZQM-Labs/quest-authoring.git
+cd quest-authoring
+python -m pip install -r requirements.txt
+```
+
+### Usage
 
 Write your quest pack as JSON following [the spec](SPEC.md), then run the validator before publishing. **A successful Python validation means the pack passes the authoring validator; it does not guarantee that every player version accepts or correctly runs it.** Confirm compatibility by loading the exact JSON artifact in the target player build and completing the release checks below. The [Quick Start](#quick-start) shows the two local commands.
 

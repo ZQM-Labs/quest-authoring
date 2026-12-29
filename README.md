@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD033 MD012 -->
 
-# Quest Authoring — ZQM Labs
+# Quest Authoring — specification and tools for ZQM Labs quest-pack content
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -12,9 +12,13 @@
 <!-- markdownlint-enable MD033 -->
 <!-- ZQM-END -->
 
+## Purpose and scope
+
+The format authority for ZQM Labs quest-pack JSON, authoring guidance, strict preflight validation, and printable-preview generation. A valid authoring artifact still requires target-player compatibility and field testing.
+
 The **ZQM Labs quest-pack specification and authoring tools** define how to build content for location-based scavenger-hunt games. This repository contains the pack schema, authoring guide, Python validator, and pack generator used to prepare edition files. It is the format authority for content tooling; a pack passing the Python validator still needs compatibility checks against the player runtime and playtesting before release.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public. Format authority for ZQM Labs quest packs.
 
@@ -49,7 +53,7 @@ cd quest-authoring
 python -m pip install -r requirements.txt
 ```
 
-## Quick Start
+## Quickstart
 
 ```bash
 # Generate a printable preview from YAML (not a playable pack — see the
@@ -103,6 +107,33 @@ The validator itself does not require PyYAML; the dependency is needed by
 `validator/gen_quest_pack.py`. A passing validator test suite establishes
 the behavior covered by these tests, not compatibility with every deployed
 player build or field safety of a route.
+
+## Coordinate reference systems and spatial semantics
+
+Quest-pack content can describe real-world checkpoint locations, but the authoring validator does not establish that a coordinate is a lawful, safe, accessible, or field-verified stop. Preserve the specification's coordinate field semantics and validate latitude/longitude ranges and ordering. Record the coordinate source and any transformation separately; a syntactically valid pack is not a route survey or venue approval. Use synthetic coordinates in public fixtures unless real locations are explicitly approved for publication.
+
+## Data provenance and licensing
+
+The public sample and generated artifacts must remain distinct from private paid-edition answer keys and print sets. The YAML generator produces a printable HTML preview and summary manifest; the manifest is not a SPEC pack and is not loadable by the player. The daily geography puzzle is a separate experimental format, not a six-stop quest pack. Record source/license/attribution for story assets, images, and location data. Repository code is MIT-licensed; third-party assets and data retain their own terms.
+
+## Performance and operational limits
+
+The validator rejects malformed or oversized source inputs before applying the six-stop SPEC v1 rules; the documented maximum JSON input is 4 MiB. This is a format/preflight boundary, not a performance benchmark or guarantee that a pack is safe to host. The generator's printable preview and summary manifest are not player-compatible pack artifacts. Large media, browser memory, and player runtime performance are not established by the Python validator.
+
+## Security
+
+The strict preflight rejects duplicate JSON keys, non-standard NaN/Infinity literals, malformed UTF-8, and files larger than 4 MiB; parser diagnostics avoid repeating answer/access-code values. Preserve those privacy safeguards. Keep answer keys, active access codes, paid-edition content, participant records, and real credentials out of public commits. Validate the exact JSON artifact that will ship, then load it in the target player version and complete route/device/playtest checks; authoring validation alone does not prove safe hosting or player compatibility.
+
+## Relationships
+
+- **Pack catalog and releases:** [quest-packs](https://github.com/ZQM-Labs/quest-packs) stores the public sample and versioned editions; its CI pins an immutable authoring-validator revision and may not exercise newer preflight behavior.
+- **Player runtime:** [quest-player](https://github.com/ZQM-Labs/quest-player) enforces its own runtime pack validation; the Python validator and player parser are separate enforcement points.
+- **Organizer workflow:** [organizer-toolkit](https://github.com/ZQM-Labs/organizer-toolkit) covers QR/sign preparation and private kit preflight.
+- **Release evidence:** [playtests](https://github.com/ZQM-Labs/playtests) records exact player/pack version field tests.
+
+## Maintenance
+
+Maintained independently by ZQM Labs as the format authority for SPEC v1 and its Python validator/generator. The validator uses the Python standard library; the YAML-to-HTML generator requires PyYAML from `requirements.txt`. CI uses Python 3.12, Node.js 22 where a Node package is present, and the repository documentation checker. Recheck the specification, validator, generator, and player runtime compatibility contract together before changing the format.
 
 ## License
 

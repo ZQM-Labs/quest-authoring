@@ -41,11 +41,12 @@ A [daily geography puzzle is a separate experimental game format](docs/daily-cha
 
 ## Installation
 
-Clone the repo and work from its root. The generator and validator are Python 3 scripts using only the standard library — no extra dependencies to install:
+Clone the repo and work from its root. The validator uses only the Python standard library. The YAML-to-HTML generator requires PyYAML; install the repository requirements before using the generator:
 
 ```bash
 git clone https://github.com/ZQM-Labs/quest-authoring.git
 cd quest-authoring
+python -m pip install -r requirements.txt
 ```
 
 ## Quick Start
@@ -83,6 +84,25 @@ For each release candidate:
 6. Record any intentional differences between authoring validation and runtime validation as explicit compatibility notes.
 
 The player currently enforces its own `validatePack` rules. Keep the [player repository](https://github.com/ZQM-Labs/quest-player) and [playtest protocol](https://github.com/ZQM-Labs/playtests) in the release review; this repository's validator is not a substitute for runtime testing.
+
+## Tests and documentation checks
+
+The validator has unit tests for the SPEC rules and strict JSON input
+preflight, including duplicate keys at nested levels, non-finite JSON
+constants, malformed UTF-8, the 4 MiB source limit, and diagnostics that
+avoid printing puzzle answers.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install pytest
+python -m pytest -q
+python scripts/check_docs.py
+```
+
+The validator itself does not require PyYAML; the dependency is needed by
+`validator/gen_quest_pack.py`. A passing validator test suite establishes
+the behavior covered by these tests, not compatibility with every deployed
+player build or field safety of a route.
 
 ## License
 

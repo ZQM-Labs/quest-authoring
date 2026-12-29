@@ -108,6 +108,21 @@ The validator itself does not require PyYAML; the dependency is needed by
 the behavior covered by these tests, not compatibility with every deployed
 player build or field safety of a route.
 
+## Validation
+
+This repository uses GitHub Actions for continuous integration. See [CI workflow](.github/workflows/ci.yml) for details.
+
+To validate locally:
+
+```bash
+# Run documentation checks
+python scripts/check_docs.py
+```
+
+---
+
+*Games, gear & a little mischief. Play more. Plan less.*
+
 ## Coordinate reference systems and spatial semantics
 
 Quest-pack content can describe real-world checkpoint locations, but the authoring validator does not establish that a coordinate is a lawful, safe, accessible, or field-verified stop. Preserve the specification's coordinate field semantics and validate latitude/longitude ranges and ordering. Record the coordinate source and any transformation separately; a syntactically valid pack is not a route survey or venue approval. Use synthetic coordinates in public fixtures unless real locations are explicitly approved for publication.
@@ -138,18 +153,3 @@ Maintained independently by ZQM Labs as the format authority for SPEC v1 and its
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-## Validation
-
-This repository uses GitHub Actions for continuous integration. See [CI workflow](.github/workflows/ci.yml) for details.
-
-To validate locally:
-
-```bash
-# Run documentation checks
-python scripts/check_docs.py
-```
-
----
-
-*Games, gear & a little mischief. Play more. Plan less.*

@@ -66,7 +66,7 @@ python -m pip install -r requirements.txt
 
 ### Usage
 
-Write your quest pack as JSON following [the spec](SPEC.md), then run the validator before publishing. **A successful Python validation means the pack passes the authoring validator; it does not guarantee that every player version accepts or correctly runs it.** Confirm compatibility by loading the exact JSON artifact in the target player build and completing the release checks below. The [Quick Start](#quick-start) shows the two local commands.
+Write your quest pack as JSON following [the spec](SPEC.md), then run the validator before publishing. **A successful Python validation means the pack passes the authoring validator; it does not guarantee that every player version accepts or correctly runs it.** Confirm compatibility by loading the exact JSON artifact in the target player build and completing the release checks below. The [Quick Start](#quickstart) shows the two local commands.
 
 ## Strict JSON preflight (authoring CLI)
 
